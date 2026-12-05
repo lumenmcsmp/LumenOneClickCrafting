@@ -29,6 +29,9 @@ public class OneClickCraftingConfig {
    public static final boolean DEFAULT_DEBUG_LOGGING = false;
    public static final int DEFAULT_TOGGLE_HOLD_KEYCODE = -1;
    public static final int DEFAULT_REPEAT_LAST_KEYCODE = -1;
+   public static final boolean DEFAULT_FREEZE_LAYOUT = true;
+   public static final int DEFAULT_FREEZE_TIMEOUT_MS = 1000;
+   public static final boolean DEFAULT_HOLD_REPEAT = true;
    static {
       CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("oneclickcrafting.json");
       INSTANCE = new OneClickCraftingConfig();
@@ -50,6 +53,9 @@ public class OneClickCraftingConfig {
    private boolean debugLogging = DEFAULT_DEBUG_LOGGING;
    private int toggleHoldKeycode = DEFAULT_TOGGLE_HOLD_KEYCODE;
    private int repeatLastKeycode = DEFAULT_REPEAT_LAST_KEYCODE;
+   private boolean freezeLayout = DEFAULT_FREEZE_LAYOUT;
+   private int freezeTimeoutMs = DEFAULT_FREEZE_TIMEOUT_MS;
+   private boolean holdRepeat = DEFAULT_HOLD_REPEAT;
 
    public static OneClickCraftingConfig getInstance() {
       return INSTANCE;
@@ -73,6 +79,9 @@ public class OneClickCraftingConfig {
             instance.debugLogging = config.debugLogging;
             instance.toggleHoldKeycode = config.toggleHoldKeycode;
             instance.repeatLastKeycode = config.repeatLastKeycode;
+            instance.freezeLayout = config.freezeLayout;
+            instance.freezeTimeoutMs = config.freezeTimeoutMs > 0 ? config.freezeTimeoutMs : DEFAULT_FREEZE_TIMEOUT_MS;
+            instance.holdRepeat = config.holdRepeat;
          } catch (IOException e) {
             e.printStackTrace();
          }
@@ -185,5 +194,29 @@ public class OneClickCraftingConfig {
 
    public void setRepeatLastKeycode(int repeatLastKeycode) {
       this.repeatLastKeycode = repeatLastKeycode;
+   }
+
+   public boolean isFreezeLayout() {
+      return freezeLayout;
+   }
+
+   public void setFreezeLayout(boolean freezeLayout) {
+      this.freezeLayout = freezeLayout;
+   }
+
+   public int getFreezeTimeoutMs() {
+      return freezeTimeoutMs;
+   }
+
+   public void setFreezeTimeoutMs(int freezeTimeoutMs) {
+      this.freezeTimeoutMs = freezeTimeoutMs;
+   }
+
+   public boolean isHoldRepeat() {
+      return holdRepeat;
+   }
+
+   public void setHoldRepeat(boolean holdRepeat) {
+      this.holdRepeat = holdRepeat;
    }
 }

@@ -10,6 +10,8 @@ public abstract class OneClickHandler {
    protected int repeatDelayInitial;
    protected int repeatDelayInterval;
    protected OneClickOperation op;
+   /** Mouse button (0 left, 1 right) whose hold keeps repeating the last craft, or -1. */
+   protected int holdButton = -1;
 
    public OneClickHandler(OneClickCraftingMod mod) {
       this.mod = mod;
@@ -21,8 +23,22 @@ public abstract class OneClickHandler {
 
    public abstract void onInitialize();
 
+   /** A recipe was clicked: if hold-to-repeat is on, keep repeating while the button stays down. */
+   protected final void startHold(int button) {
+      if (!mod.config.isHoldRepeat()) return;
+      holdButton = button;
+      isRepeating = true;
+   }
+
+   private boolean isHoldDown() {
+      if (holdButton < 0) return false;
+      net.minecraft.client.MouseHandler mouse = net.minecraft.client.Minecraft.getInstance().mouseHandler;
+      return holdButton == 0 ? mouse.isLeftPressed() : mouse.isRightPressed();
+   }
+
    public final void tick() {
-      if (!mod.input.repeatLast.isDown()) {
+      if (!mod.input.repeatLast.isDown() && !isHoldDown()) {
+         holdButton = -1;
          isRepeating = false;
          repeatDelayInitial = -1;
          repeatDelayInterval = -1;

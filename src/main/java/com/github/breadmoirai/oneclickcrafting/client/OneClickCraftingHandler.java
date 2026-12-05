@@ -44,6 +44,7 @@ public class OneClickCraftingHandler extends OneClickHandler implements OneClick
    @Override
    public void onRecipeClick(int recipe, int button) {
       debug("onRecipeClick: recipe=" + recipe + " button=" + button);
+      startHold(button);
       setOp(OneClickCraftingOperation.create(mod, recipe, button));
       if (op.notValid()) {
          debug("onRecipeClick: operation invalid, discarding");

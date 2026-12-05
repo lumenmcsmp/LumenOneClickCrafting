@@ -17,6 +17,12 @@ public interface RecipeBookComponentAccessor {
    RecipeCollection getLastRecipeCollection();
 
    @Invoker
+   int callGetXOrigin();
+
+   @Invoker
+   int callGetYOrigin();
+
+   @Invoker
    boolean callTryPlaceRecipe(RecipeCollection collection, RecipeDisplayId recipeDisplayId, boolean shift);
 }
 //?}

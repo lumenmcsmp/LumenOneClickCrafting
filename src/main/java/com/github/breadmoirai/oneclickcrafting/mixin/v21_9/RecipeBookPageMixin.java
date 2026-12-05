@@ -36,6 +36,8 @@ public abstract class RecipeBookPageMixin {
    private void onButtonClicked(MouseButtonEvent click, int left, int top, int width, int height, boolean filtering, CallbackInfoReturnable<Boolean> cir) {
       for (RecipeButton button : this.buttons) {
          if (!button.isMouseOver(click.x(), click.y())) continue;
+         com.github.breadmoirai.oneclickcrafting.client.OneClickCraftingMod occMod = com.github.breadmoirai.oneclickcrafting.client.OneClickCraftingMod.getInstance();
+         if (occMod != null) occMod.freeze.onClick(System.currentTimeMillis());
          if (click.button() == MouseButtons.RIGHT && OneClickCraftingConfig.getInstance().isEnableRightClick() && button.isOnlyOption()) {
             this.lastClickedRecipe = button.getCurrentRecipe();
             this.lastClickedRecipeCollection = button.getCollection();

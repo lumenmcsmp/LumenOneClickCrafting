@@ -38,9 +38,18 @@ dependencies {
 
     implementation("com.terraformersmc:modmenu:${property("modmenu_version")}")
     implementation("dev.isxander:yet-another-config-lib:${property("yacl_version")}")
+    // LeivurUI: shared GUI library, release jar in libs/ (gitignored, see README). 26.3 node only.
+    findProperty("leivurui_version")?.let { v ->
+        val jar = rootProject.files("libs/leivurui-$v+${property("minecraft_version")}.jar")
+        compileOnly(jar)
+        localRuntime(jar)
+    }
 
     testImplementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_version")}")
     testImplementation(sourceSets.main.get().output)
+    testImplementation(platform("org.junit:junit-bom:5.11.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 tasks {
@@ -67,6 +76,7 @@ tasks {
     }
 
     withType<Test> {
+        useJUnitPlatform()
         failOnNoDiscoveredTests = false
     }
 

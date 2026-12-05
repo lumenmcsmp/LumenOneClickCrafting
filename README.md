@@ -1,3 +1,14 @@
+# OneClickCrafting (LeivurGargiulo fork)
+
+Fork of [BreadMoirai/OneClickCrafting](https://github.com/BreadMoirai/OneClickCrafting) (MIT), Minecraft 26.3 only.
+
+What this fork adds:
+- **Frozen recipe book while you craft**: with "craftable only" on, crafting changes your inventory and vanilla reorders the book, so new recipes (e.g. anvil after iron blocks) shift under the cursor. Now the book keeps its layout while you click recipes. It refreshes when the mouse leaves the book or after a timeout (default 1000 ms).
+- **Hold to repeat**: keep the mouse button down on a recipe to repeat the craft (uses the repeat delay/interval settings).
+- Settings screen on [LeivurUI](https://github.com/LeivurGargiulo/LeivurUI) (required, `leivurui >=0.2.0`; put the release jar in `libs/` to build). Spanish (es_ar) added.
+
+Not verified in a game window yet. The rest of this README is upstream's.
+
 # OneClickCrafting
 
 Supports RecipeBook and Stonecutter

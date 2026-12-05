@@ -3,13 +3,14 @@
   "id": "one-click-crafting",
   "version": "${version}",
   "name": "One Click Crafting",
-  "description": "Craft faster with the recipe book using less clicks",
+  "description": "Craft faster with the recipe book using less clicks. Fork: the recipe book stays put while you spam-craft, and holding the click repeats the craft.\n\nReport issues to: https://github.com/LeivurGargiulo/OneClickCrafting/issues",
   "authors": [
-    "BreadMoirai"
+    "BreadMoirai",
+    "LeivurGargiulo"
   ],
   "contact": {
     "homepage": "https://github.com/BreadMoirai/OneClickCrafting",
-    "issues": "https://github.com/BreadMoirai/OneClickCrafting/issues",
+    "issues": "https://github.com/LeivurGargiulo/OneClickCrafting/issues",
     "sources": "https://github.com/BreadMoirai/OneClickCrafting"
   },
   "license": "MIT",
@@ -27,7 +28,8 @@
     "one-click-crafting.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.15.7"
+    "fabricloader": ">=0.15.7",
+    "leivurui": ">=0.2.0"
   },
   "recommends": {
     "modmenu": ">=${modmenu}",

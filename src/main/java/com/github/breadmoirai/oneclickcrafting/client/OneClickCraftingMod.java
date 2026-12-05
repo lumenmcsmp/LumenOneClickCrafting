@@ -30,6 +30,7 @@ public class OneClickCraftingMod implements ClientModInitializer {
       }
    }
 
+   public final FreezeController freeze = new FreezeController();
    public OneClickCraftingConfig config;
    public OneClickCraftingInput input;
    public OneClickCraftingHandler craftingHandler;

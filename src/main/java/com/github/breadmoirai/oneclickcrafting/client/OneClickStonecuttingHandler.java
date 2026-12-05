@@ -89,5 +89,6 @@ public class OneClickStonecuttingHandler extends OneClickHandler implements OneC
       }
       debug("onStonecutterClick: operation valid, waiting for result slot update");
       lastSelected = selectedRecipe;
+      startHold(button);
    }
 }
