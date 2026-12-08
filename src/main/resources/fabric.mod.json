@@ -3,14 +3,14 @@
   "id": "lumenoneclickcrafting",
   "version": "${version}",
   "name": "Lumen One Click Crafting",
-  "description": "Craft faster with the recipe book using less clicks. Fork: the recipe book stays put while you spam-craft, and holding the click repeats the craft.\n\nReport issues to: https://github.com/lumenmcsmp/OneClickCrafting/issues",
+  "description": "Craft faster with the recipe book using less clicks. Fork: the recipe book stays put while you spam-craft, and holding the click repeats the craft.\n\nReport issues to: https://github.com/lumenmcsmp/LumenOneClickCrafting/issues",
   "authors": [
     "BreadMoirai",
     "LumenMC"
   ],
   "contact": {
     "homepage": "https://github.com/BreadMoirai/OneClickCrafting",
-    "issues": "https://github.com/lumenmcsmp/OneClickCrafting/issues",
+    "issues": "https://github.com/lumenmcsmp/LumenOneClickCrafting/issues",
     "sources": "https://github.com/BreadMoirai/OneClickCrafting"
   },
   "license": "MIT",
