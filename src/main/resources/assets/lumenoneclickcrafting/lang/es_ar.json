@@ -1,4 +1,8 @@
 {
+  "message.lumenoneclickcrafting.protected_item": "No se tomó solo: se podría gastar tu Espejo Mágico o Marcador de lugar. Revisá la mesa.",
+  "modmenu.descriptionTranslation.lumenoneclickcrafting": "Craftea más rápido con el libro de recetas, con menos clics.",
+  "category.lumenoneclickcrafting.keybindings": "Lumen One Click Crafting",
+  "key.category.minecraft.category.lumenoneclickcrafting.keybindings": "Lumen One Click Crafting",
   "modmenu.nameTranslation.lumenoneclickcrafting": "Lumen One Click Crafting",
   "modmenu.summaryTranslation.lumenoneclickcrafting": "Craftea más rápido con el libro de recetas, con menos clics.",
   "config.lumenoneclickcrafting.title": "Configuración de Lumen One Click Crafting",

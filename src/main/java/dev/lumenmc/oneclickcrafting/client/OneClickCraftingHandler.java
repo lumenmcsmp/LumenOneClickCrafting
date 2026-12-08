@@ -36,7 +36,10 @@ public class OneClickCraftingHandler extends OneClickHandler implements OneClick
                   isRepeating = true;
                   fireRepeatCraft();
                });
-            ScreenEvents.remove(screen).register(_ -> clearOp());
+            ScreenEvents.remove(screen).register(_ -> {
+               clearOp();
+               mod.freeze.reset();
+            });
          }
       });
    }

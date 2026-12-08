@@ -14,7 +14,8 @@ import static dev.lumenmc.oneclickcrafting.client.OneClickCraftingMod.debug;
 
 public class OneClickStonecuttingHandler extends OneClickHandler implements OneClickEvents.StonecutterClick, OneClickEvents.ResultSlotUpdate {
 
-   private int lastSelected;
+   private int lastSelected = -1;
+   private OneClickItemStack lastResult = OneClickItemStack.EMPTY;
 
    public OneClickStonecuttingHandler(OneClickCraftingMod mod) {
       super(mod);
@@ -44,7 +45,10 @@ public class OneClickStonecuttingHandler extends OneClickHandler implements OneC
 
    @Override
    protected void fireRepeatCraft() {
-      if (hasOp()) return;
+      if (hasOp() || lastSelected < 0) return;
+      // The list depends on what is in the input now: only repeat if that position still makes the same item.
+      OneClickStonecutterRecipe current = mod.stonecutter.getRecipe(lastSelected);
+      if (current == null || current.result().isEmpty() || !current.result().matches(lastResult)) return;
       debug("fireRepeatCraft(stonecutter): repeating recipe=" + lastSelected);
       mod.stonecutter.selectRecipe(lastSelected);
    }
@@ -89,6 +93,7 @@ public class OneClickStonecuttingHandler extends OneClickHandler implements OneC
       }
       debug("onStonecutterClick: operation valid, waiting for result slot update");
       lastSelected = selectedRecipe;
+      lastResult = recipe.result();
       startHold(button);
    }
 }

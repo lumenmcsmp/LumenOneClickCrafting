@@ -26,7 +26,8 @@ public abstract class OneClickHandler {
    /** A recipe was clicked: if hold-to-repeat is on, keep repeating while the button stays down. */
    protected final void startHold(int button) {
       if (!mod.config.isHoldRepeat()) return;
-      holdButton = button;
+      // A repeated craft reports a fixed button: keep following the one that is physically held.
+      if (!isHoldDown()) holdButton = button;
       isRepeating = true;
    }
 

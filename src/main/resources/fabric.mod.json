@@ -9,9 +9,9 @@
     "LumenMC"
   ],
   "contact": {
-    "homepage": "https://github.com/BreadMoirai/OneClickCrafting",
+    "homepage": "https://github.com/lumenmcsmp/LumenOneClickCrafting",
     "issues": "https://github.com/lumenmcsmp/LumenOneClickCrafting/issues",
-    "sources": "https://github.com/BreadMoirai/OneClickCrafting"
+    "sources": "https://github.com/lumenmcsmp/LumenOneClickCrafting"
   },
   "license": "MIT",
   "icon": "assets/lumenoneclickcrafting/icon.png",
@@ -29,6 +29,7 @@
   ],
   "depends": {
     "fabricloader": ">=0.15.7",
+    "fabric-api": "*",
     "lumenui": ">=0.3.0"
   },
   "recommends": {

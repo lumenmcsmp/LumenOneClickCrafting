@@ -69,9 +69,8 @@ public class OneClickCraftingConfig {
 
    public static void loadModConfig() {
       if (Files.exists(CONFIG_PATH)) {
-         try {
-            String s = Files.readString(CONFIG_PATH);
-            OneClickCraftingConfig config = GSON.fromJson(s, OneClickCraftingConfig.class);
+         OneClickCraftingConfig config = ConfigMigration.readOrKeepBroken(CONFIG_PATH, GSON, OneClickCraftingConfig.class);
+         if (config != null) {
             OneClickCraftingConfig instance = getInstance();
             instance.enableStonecutter = config.enableStonecutter;
             instance.enableLeftClick = config.enableLeftClick;
@@ -80,16 +79,14 @@ public class OneClickCraftingConfig {
             instance.altHold = config.altHold;
             instance.ctrlHold = config.ctrlHold;
             instance.dropEnable = config.dropEnable;
-            instance.repeatDelay = config.repeatDelay;
-            instance.repeatInterval = config.repeatInterval;
+            instance.repeatDelay = Math.clamp(config.repeatDelay, 0, 40);
+            instance.repeatInterval = Math.clamp(config.repeatInterval, 0, 40);
             instance.debugLogging = config.debugLogging;
             instance.toggleHoldKeycode = config.toggleHoldKeycode;
             instance.repeatLastKeycode = config.repeatLastKeycode;
             instance.freezeLayout = config.freezeLayout;
             instance.freezeTimeoutMs = config.freezeTimeoutMs > 0 ? config.freezeTimeoutMs : DEFAULT_FREEZE_TIMEOUT_MS;
             instance.holdRepeat = config.holdRepeat;
-         } catch (IOException e) {
-            e.printStackTrace();
          }
       } else {
          saveModConfig();

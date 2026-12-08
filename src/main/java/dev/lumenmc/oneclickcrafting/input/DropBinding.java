@@ -10,6 +10,7 @@ public class DropBinding extends InputBindingImpl {
 
    @Override
    public boolean isDown() {
-      return OneClickCraftingInput.isKeyDown(((KeyMappingAccessor) Minecraft.getInstance().options.keyDrop).getKey().getValue());
+      return OneClickCraftingInput.isKeyDown(
+         OneClickCraftingInput.keyboardCode(((KeyMappingAccessor) Minecraft.getInstance().options.keyDrop).getKey()));
    }
 }

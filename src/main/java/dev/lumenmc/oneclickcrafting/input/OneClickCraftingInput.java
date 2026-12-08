@@ -43,6 +43,11 @@ public class OneClickCraftingInput {
       }
    }
 
+   /** The keyboard code of a binding; UNKNOWN for mouse bindings, whose numbers mean other keys on the keyboard. */
+   public static int keyboardCode(InputConstants.Key key) {
+      return key.getType() == InputConstants.Type.KEYBOARD ? key.getValue() : InputConstants.UNKNOWN.getValue();
+   }
+
    public static boolean isKeyDown(int keycode) {
       if (keycode == InputConstants.UNKNOWN.getValue()) return false;
       //? >=1.21.9 {

@@ -1,4 +1,5 @@
 {
+  "message.lumenoneclickcrafting.protected_item": "Not taken automatically: your Magic Mirror or Place Marker could be used up. Check the grid.",
   "modmenu.nameTranslation.lumenoneclickcrafting": "Lumen One Click Crafting",
   "modmenu.descriptionTranslation.lumenoneclickcrafting": "Craft faster with the recipe book using less clicks.",
   "modmenu.summaryTranslation.lumenoneclickcrafting": "Craft faster with the recipe book using less clicks.",

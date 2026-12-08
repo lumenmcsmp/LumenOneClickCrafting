@@ -19,7 +19,7 @@ public class InputBindingImpl implements InputBinding<KeyMapping> {
 
    @Override
    public boolean isDown() {
-      return OneClickCraftingInput.isKeyDown(((KeyMappingAccessor) bind).getKey().getValue());
+      return OneClickCraftingInput.isKeyDown(OneClickCraftingInput.keyboardCode(((KeyMappingAccessor) bind).getKey()));
    }
 
    @Override
@@ -29,7 +29,8 @@ public class InputBindingImpl implements InputBinding<KeyMapping> {
 
    @Override
    public boolean matches(int keycode) {
-      return ((KeyMappingAccessor) bind).getKey().getValue() == keycode;
+      int bound = OneClickCraftingInput.keyboardCode(((KeyMappingAccessor) bind).getKey());
+      return bound != InputConstants.UNKNOWN.getValue() && bound == keycode;
    }
 
    @Override
