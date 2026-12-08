@@ -47,7 +47,7 @@ Shared setup and navigation helpers. All helpers that interact with the game go 
 All config tests navigate through ModMenu → YACL screen. No config class methods are called directly.
 
 #### `testConfigDefaultsShownInUi`
-- **Setup:** Delete `config/oneclickcrafting.json` if present; restart the mod initialiser via screen open
+- **Setup:** Delete `config/lumenoneclickcrafting.json` if present; restart the mod initialiser via screen open
 - **Action:** `TestHelper.openConfigViaModMenu(context)`
 - **Assert:** Walk the YACL screen's widget tree and verify every toggle's visual state matches the documented defaults:
   `Enable Stonecutter=ON`, `Enable Left Click=OFF`, `Enable Right Click=ON`,
@@ -287,7 +287,7 @@ Each test opens the config screen first to put the mod in the required mode, the
 src/test/
 ├── resources/
 │   └── fabric.mod.json
-└── java/com/github/breadmoirai/oneclickcrafting/testmod/
+└── java/dev/lumenmc/oneclickcrafting/testmod/
     ├── OneClickCraftingGameTests.java      -- entry point, registers all suites
     ├── TestHelper.java                     -- navigation and assertion helpers
     └── suite/

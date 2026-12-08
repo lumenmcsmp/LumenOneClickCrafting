@@ -46,13 +46,13 @@ The new version needs resource directories for both main and test sources. Copy 
 ```bash
 # Main resources (accesswidener + mixins.json)
 mkdir -p versions/$ARGUMENTS/src/main/resources
-cp versions/{CLOSEST_VERSION}/src/main/resources/oneclickcrafting.accesswidener versions/$ARGUMENTS/src/main/resources/
-cp versions/{CLOSEST_VERSION}/src/main/resources/one-click-crafting.mixins.json versions/$ARGUMENTS/src/main/resources/
+cp versions/{CLOSEST_VERSION}/src/main/resources/lumenoneclickcrafting.accesswidener versions/$ARGUMENTS/src/main/resources/
+cp versions/{CLOSEST_VERSION}/src/main/resources/lumenoneclickcrafting.mixins.json versions/$ARGUMENTS/src/main/resources/
 
 # Test resources (test accesswidener + test mixins.json)
 mkdir -p versions/$ARGUMENTS/src/test/resources
-cp versions/{CLOSEST_VERSION}/src/test/resources/oneclickcraftingtestmod.accesswidener versions/$ARGUMENTS/src/test/resources/
-cp versions/{CLOSEST_VERSION}/src/test/resources/oneclickcraftingtestmod.mixins.json versions/$ARGUMENTS/src/test/resources/
+cp versions/{CLOSEST_VERSION}/src/test/resources/lumenoneclickcraftingtestmod.accesswidener versions/$ARGUMENTS/src/test/resources/
+cp versions/{CLOSEST_VERSION}/src/test/resources/lumenoneclickcraftingtestmod.mixins.json versions/$ARGUMENTS/src/test/resources/
 ```
 
 ## Step 4 — Register transformUnnamedVars for the new version
@@ -134,8 +134,8 @@ Work through compile errors one category at a time:
    ```
 2. Factory import lines in shared files (e.g. `OneClickInventory.java`, `OneClickStonecutter.java`) — these use Stonecutter inline conditions controlled by the active version
 3. `stonecutter-swaps.gradle.kts` — replace all `v21_11` keys with `v21_9` (use `replace_all`)
-4. `versions/*/src/main/resources/one-click-crafting.mixins.json` — update the mixin class ref
-5. `versions/*/src/test/resources/oneclickcraftingtestmod.mixins.json` — update the package field
+4. `versions/*/src/main/resources/lumenoneclickcrafting.mixins.json` — update the mixin class ref
+5. `versions/*/src/test/resources/lumenoneclickcraftingtestmod.mixins.json` — update the package field
 6. Commented-out `v21_11` package refs inside `v26_1/` files (they show the "else branch" class)
 7. Delete the old `v21_11/` directories
 
@@ -160,7 +160,7 @@ When the API surface, method signatures, or behavior changed incompatibly:
 3. Write a new implementation class in that package. Wrap the entire class body in a stonecutter condition:
    ```java
    //? if <version_condition> {
-   package com.github.breadmoirai.oneclickcrafting.<subsystem>.v<version>;
+   package dev.lumenmc.oneclickcrafting.<subsystem>.v<version>;
    // ... full class content ...
    //? }
    ```
@@ -172,7 +172,7 @@ When the API surface, method signatures, or behavior changed incompatibly:
 
 - If a mixin needs different behavior across versions, create separate `v21_8/FooMixin.java`, `v21_9/FooMixin.java`, etc.
 - The outer condition at the top of the file (e.g. `//? <=1.21.8 {`) is the only condition allowed in a versioned package file.
-- Register each versioned mixin separately in the appropriate `versions/*/src/main/resources/one-click-crafting.mixins.json`.
+- Register each versioned mixin separately in the appropriate `versions/*/src/main/resources/lumenoneclickcrafting.mixins.json`.
 - Mixin entries in `mixins.json` **must be alphabetically sorted**.
 
 **`@ModifyVariable at HEAD` loses the original value — preserve it if needed.** When `@ModifyVariable` modifies a parameter (e.g., converting `button=1` to `button=0` so vanilla treats a right-click as left-click), subsequent `@Inject` callbacks that capture that parameter from the LVT see the **modified** value. If the original value must be passed downstream (e.g., to `onRecipeClick` so it knows the click was a right-click), stash it in a `@Unique` instance field before modifying:
@@ -297,7 +297,7 @@ After a successful backport, any versioned package whose lower bound was extende
 
 3. **Update `stonecutter-swaps.gradle.kts`** — replace old package fragment with new one in every swap entry. Also update any intermediate-version files (e.g. `v21_9/OneClickRecipeBookImpl.java`) whose commented-out "else branch" package declaration (line 2) still names the old package — update it to the new name so the swap chain resolves correctly.
 
-4. **Update `versions/*/src/main/resources/one-click-crafting.mixins.json`** — for every version that uses the renamed mixin package, replace `v21_8.MixinName` → `v21_6.MixinName`. Likewise for `versions/*/src/test/resources/oneclickcraftingtestmod.mixins.json` **only for versions >= 1.21.4** (earlier versions have empty test srcDirs and their test mixins.json client array should be empty).
+4. **Update `versions/*/src/main/resources/lumenoneclickcrafting.mixins.json`** — for every version that uses the renamed mixin package, replace `v21_8.MixinName` → `v21_6.MixinName`. Likewise for `versions/*/src/test/resources/lumenoneclickcraftingtestmod.mixins.json` **only for versions >= 1.21.4** (earlier versions have empty test srcDirs and their test mixins.json client array should be empty).
 
 5. **Update `v26_1/` commented-out "else branch" refs** — the `v26_1/` files contain a comment showing the older package name on line 2. Update those to the new name.
 
@@ -395,7 +395,7 @@ Add a new publish step to `.github/workflows/modrinth.yml` for the new version, 
         uses: BreadMoirai/mc-publish@master
         with:
           modrinth-token: ${{ secrets.M_TOKEN }}
-          files: build/libs/${{ env.MOD_VERSION }}/one-click-crafting-${{ env.MOD_VERSION }}+$ARGUMENTS*.jar
+          files: build/libs/${{ env.MOD_VERSION }}/lumenoneclickcrafting-${{ env.MOD_VERSION }}+$ARGUMENTS*.jar
           name: "${{ env.MOD_VERSION }}+$ARGUMENTS"
           version: "${{ env.MOD_VERSION }}+$ARGUMENTS"
           version-type: release

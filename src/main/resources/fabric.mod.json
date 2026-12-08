@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "one-click-crafting",
+  "id": "lumenoneclickcrafting",
   "version": "${version}",
-  "name": "One Click Crafting",
+  "name": "Lumen One Click Crafting",
   "description": "Craft faster with the recipe book using less clicks. Fork: the recipe book stays put while you spam-craft, and holding the click repeats the craft.\n\nReport issues to: https://github.com/lumenmcsmp/OneClickCrafting/issues",
   "authors": [
     "BreadMoirai",
@@ -14,29 +14,29 @@
     "sources": "https://github.com/BreadMoirai/OneClickCrafting"
   },
   "license": "MIT",
-  "icon": "assets/oneclickcrafting/icon.png",
+  "icon": "assets/lumenoneclickcrafting/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "com.github.breadmoirai.oneclickcrafting.client.OneClickCraftingMod"
+      "dev.lumenmc.oneclickcrafting.client.OneClickCraftingMod"
     ],
     "modmenu": [
-      "com.github.breadmoirai.oneclickcrafting.config.modmenu.OneClickCraftingModMenuEntry"
+      "dev.lumenmc.oneclickcrafting.config.modmenu.OneClickCraftingModMenuEntry"
     ]
   },
   "mixins": [
-    "one-click-crafting.mixins.json"
+    "lumenoneclickcrafting.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.15.7",
-    "leivurui": ">=0.2.0"
+    "lumenui": ">=0.3.0"
   },
   "recommends": {
     "modmenu": ">=${modmenu}",
     "yacl": ">=${yacl}",
     "minecraft": "${minecraft}"
   },
-  "accessWidener": "oneclickcrafting.accesswidener",
+  "accessWidener": "lumenoneclickcrafting.accesswidener",
   "custom": {
     "mc-publish": {
       "modrinth": "iswuGKgg",

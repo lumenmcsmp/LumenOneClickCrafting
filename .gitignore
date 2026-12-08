@@ -118,5 +118,5 @@ run/
 !gradle-wrapper.jar
 /remappedSrc/
 /net/
-# LeivurUI jar for compiling (copy it from the LeivurUI release, not committed)
+# LumenUI jar for compiling (copy it from the LumenUI release, not committed)
 /libs/

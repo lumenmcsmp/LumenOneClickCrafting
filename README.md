@@ -1,11 +1,14 @@
-# OneClickCrafting (LumenMC fork)
+# Lumen One Click Crafting (LumenMC fork)
 
-Fork of [BreadMoirai/OneClickCrafting](https://github.com/BreadMoirai/OneClickCrafting) (MIT), Minecraft 26.3 only.
+Fork of [BreadMoirai/OneClickCrafting](https://github.com/BreadMoirai/OneClickCrafting) by BreadMoirai (MIT, original copyright kept in `LICENSE`), Minecraft 26.3 only. Renamed from OneClickCrafting (2.5.0): mod id is now `lumenoneclickcrafting`, package `dev.lumenmc.oneclickcrafting`, jar `lumenoneclickcrafting-<version>+26.3.jar`.
 
 What this fork adds:
 - **Frozen recipe book while you craft**: with "craftable only" on, crafting changes your inventory and vanilla reorders the book, so new recipes (e.g. anvil after iron blocks) shift under the cursor. Now the book keeps its layout while you click recipes. It refreshes when the mouse leaves the book or after a timeout (default 1000 ms).
 - **Hold to repeat**: keep the mouse button down on a recipe to repeat the craft (uses the repeat delay/interval settings).
-- Settings screen on [LeivurUI](https://github.com/lumenmcsmp/LeivurUI) (required, `leivurui >=0.2.0`; put the release jar in `libs/` to build). Spanish (es_ar) added.
+- Settings screen on [LumenUI](https://github.com/lumenmcsmp/LumenUI) (required, `lumenui >=0.3.0`; put the release jar in `libs/` to build). Spanish (es_ar) added.
+
+
+Rename notes (2.5.0): the old `config/oneclickcrafting.json` is copied once to `config/lumenoneclickcrafting.json` (the old file is left alone). Keybind assignments (toggle hold / repeat last) are stored by key name, so they reset once. Remove the old `one-click-crafting` jar when installing.
 
 Not verified in a game window yet. The rest of this README is upstream's.
 

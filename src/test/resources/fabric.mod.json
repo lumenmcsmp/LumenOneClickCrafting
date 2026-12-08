@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "id": "one-click-crafting-testmod",
+  "id": "lumenoneclickcrafting-testmod",
   "version": "1.0.0",
-  "name": "One Click Crafting Testmod",
+  "name": "Lumen One Click Crafting Testmod",
   "environment": "client",
   "entrypoints": {
     "fabric-client-gametest": [
-      "com.github.breadmoirai.oneclickcrafting.testmod.OneClickCraftingGameTests"
+      "dev.lumenmc.oneclickcrafting.testmod.OneClickCraftingGameTests"
     ]
   },
   "depends": {
-    "one-click-crafting": "*"
+    "lumenoneclickcrafting": "*"
   },
   "mixins": [
-    "oneclickcraftingtestmod.mixins.json"
+    "lumenoneclickcraftingtestmod.mixins.json"
   ],
-  "accessWidener": "oneclickcraftingtestmod.accesswidener"
+  "accessWidener": "lumenoneclickcraftingtestmod.accesswidener"
 }

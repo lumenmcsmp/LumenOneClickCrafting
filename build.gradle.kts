@@ -121,8 +121,8 @@ val runningTests = hasClientGameTestApi && gradle.startParameter.taskNames.any {
 
 loom {
     accessWidenerPath.set {
-        return@set if (runningTests) file("src/test/resources/oneclickcraftingtestmod.accesswidener")
-        else file("src/main/resources/oneclickcrafting.accesswidener")
+        return@set if (runningTests) file("src/test/resources/lumenoneclickcraftingtestmod.accesswidener")
+        else file("src/main/resources/lumenoneclickcrafting.accesswidener")
     }
 
     runs {

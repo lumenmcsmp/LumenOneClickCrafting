@@ -38,9 +38,9 @@ dependencies {
 
     implementation("com.terraformersmc:modmenu:${property("modmenu_version")}")
     implementation("dev.isxander:yet-another-config-lib:${property("yacl_version")}")
-    // LeivurUI: shared GUI library, release jar in libs/ (gitignored, see README). 26.3 node only.
-    findProperty("leivurui_version")?.let { v ->
-        val jar = rootProject.files("libs/leivurui-$v+${property("minecraft_version")}.jar")
+    // LumenUI: shared GUI library, release jar in libs/ (gitignored, see README). 26.3 node only.
+    findProperty("lumenui_version")?.let { v ->
+        val jar = rootProject.files("libs/lumenui-$v+${property("minecraft_version")}.jar")
         compileOnly(jar)
         localRuntime(jar)
     }
@@ -121,8 +121,8 @@ val runningTests = gradle.startParameter.taskNames.any { name -> testTasks.any {
 
 loom {
     accessWidenerPath.set {
-        return@set if (runningTests) file("src/test/resources/oneclickcraftingtestmod.accesswidener")
-        else file("src/main/resources/oneclickcrafting.accesswidener")
+        return@set if (runningTests) file("src/test/resources/lumenoneclickcraftingtestmod.accesswidener")
+        else file("src/main/resources/lumenoneclickcrafting.accesswidener")
     }
 
     runs {
