@@ -120,3 +120,6 @@ run/
 /net/
 # LumenUI jar for compiling (copy it from the LumenUI release, not committed)
 /libs/
+
+# test run logs
+logs/
